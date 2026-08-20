@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Combined Results</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-page combined-page">
+  <div class="result-wrap">
+    <a class="back-link" href="/">← New query</a>
+    <header class="result-header">
+      <span class="eyebrow">COMBINED RESULTS</span>
+      <h1>Your weather + movie results</h1>
+      <p>{{ result.query }}</p>
+    </header>
+
+    <section class="combined-section">
+      <div class="section-title"><span>🌦</span><h2>Weather</h2></div>
+      <div class="weather-grid">
+        {% for item in result.weather %}
+        <article class="weather-card compact">
+          {% if item.error %}
+            <h3>{{ item.location }}</h3>
+            <p class="error-copy">{{ item.error }}</p>
+          {% else %}
+            <span class="location-label">{{ item.location }}, {{ item.country }}</span>
+            <h3>{{ item.condition }}</h3>
+            <p class="date-line">{{ item.date_label }}</p>
+            <div class="big-number">{{ item.temperature_max if item.temperature_max is not none else "—" }}°C</div>
+            <div class="mini-metrics">
+              <span>Min {{ item.temperature_min if item.temperature_min is not none else "—" }}°</span>
+              <span>Rain {{ item.precipitation if item.precipitation is not none else "—" }} mm</span>
+              <span>Wind {{ item.wind_max if item.wind_max is not none else "—" }} km/h</span>
+            </div>
+          {% endif %}
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="combined-section">
+      <div class="section-title"><span>🎬</span><h2>Movies</h2></div>
+      <div class="movie-list">
+        {% for movie in result.movies %}
+        <article class="movie-mini">
+          {% if not result.story_only and movie.poster_url %}
+            <img src="{{ movie.poster_url }}" alt="{{ movie.title }} poster">
+          {% endif %}
+          <div>
+            {% if movie.error %}
+              <h3>{{ movie.requested_title }}</h3>
+              <p class="error-copy">{{ movie.error }}</p>
+            {% else %}
+              <h3>{{ movie.title }}</h3>
+              {% if not result.story_only %}
+                <div class="movie-stats">
+                  <span>★ {{ "%.1f"|format(movie.rating or 0) }}</span>
+                  <span>{{ movie.release_date or "—" }}</span>
+                </div>
+              {% endif %}
+              <p>{{ movie.overview }}</p>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</body>
+</html>

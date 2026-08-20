@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather Report</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-page weather-page">
+  <div class="result-wrap">
+    <a class="back-link" href="/">← New query</a>
+    <header class="result-header">
+      <span class="eyebrow">WEATHER REPORT</span>
+      <h1>{{ result.weather[0].location }}</h1>
+      <p>{{ result.weather[0].date_label }} · {{ result.weather[0].timezone }}</p>
+    </header>
+
+    <section class="weather-grid">
+      {% for item in result.weather %}
+      <article class="weather-card">
+        {% if item.error %}
+          <div class="status-icon">!</div>
+          <h2>{{ item.location }}</h2>
+          <p class="error-copy">{{ item.error }}</p>
+        {% else %}
+          <div class="weather-top">
+            <div>
+              <span class="location-label">{{ item.location }}, {{ item.country }}</span>
+              <h2>{{ item.condition }}</h2>
+            </div>
+            <div class="temperature">{{ item.temperature_max if item.temperature_max is not none else "—" }}°</div>
+          </div>
+
+          <div class="metric-grid">
+            <div><span>Min</span><strong>{{ item.temperature_min if item.temperature_min is not none else "—" }}°C</strong></div>
+            <div><span>Max</span><strong>{{ item.temperature_max if item.temperature_max is not none else "—" }}°C</strong></div>
+            <div><span>Feels max</span><strong>{{ item.apparent_max if item.apparent_max is not none else "—" }}°C</strong></div>
+            <div><span>Wind max</span><strong>{{ item.wind_max if item.wind_max is not none else "—" }} km/h</strong></div>
+            <div><span>Rain</span><strong>{{ item.precipitation if item.precipitation is not none else "—" }} mm</strong></div>
+            <div><span>Source</span><strong>Open-Meteo</strong></div>
+          </div>
+        {% endif %}
+      </article>
+      {% endfor %}
+    </section>
+
+    <div class="source-note">Data is fetched live from Open-Meteo for the requested date.</div>
+  </div>
+</body>
+</html>

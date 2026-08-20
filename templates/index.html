@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weather & Movie AI Agent</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="landing">
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <main class="hero-shell">
+    <section class="hero-card">
+      <div class="brand-mark">✦</div>
+      <span class="eyebrow">AI POWERED ASSISTANT</span>
+      <h1>Weather <span>&</span> Movies</h1>
+      <p class="hero-copy">
+        Ask naturally about weather related or movies related queries.
+        The agent is intentionally limited to these two domains.
+      </p>
+
+      <form action="/search" method="post" class="search-form" id="searchForm">
+        <div class="search-box">
+          <span>⌕</span>
+          <input
+            type="text"
+            name="query"
+            id="query"
+            maxlength="500"
+            autocomplete="off"
+            placeholder="Try “weather in Chennai tomorrow”..."
+            required
+          >
+        </div>
+        <button type="submit" id="searchButton">
+          <span>Search</span>
+          <span>→</span>
+        </button>
+      </form>
+
+      <div class="quick-topics">
+        <span>Try asking about</span>
+        <button type="button" data-query="What's the weather in Bengaluru tomorrow?">🌦 Weather</button>
+        <button type="button" data-query="Tell me about Interstellar">🎬 Movies</button>
+        <button type="button" data-query="Tell me the story of Chennai Express">📖 Story</button>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <span>Weather data: Open-Meteo</span>
+    <span>•</span>
+    <span>Movie data: TMDB</span>
+  </footer>
+
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

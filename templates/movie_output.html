@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Information</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-page movie-page">
+  <div class="result-wrap">
+    <a class="back-link" href="/">← New query</a>
+    <span class="eyebrow">MOVIE INFORMATION</span>
+
+    {% for movie in result.movies %}
+    <article class="movie-card">
+      {% if movie.error %}
+        <h1>Movie not found</h1>
+        <p class="error-copy">{{ movie.error }}</p>
+      {% else %}
+        <div class="movie-hero">
+          {% if movie.poster_url %}
+            <img class="poster" src="{{ movie.poster_url }}" alt="{{ movie.title }} poster">
+          {% else %}
+            <div class="poster poster-placeholder">🎬</div>
+          {% endif %}
+          <div class="movie-heading">
+            <span class="pill">TMDB</span>
+            <h1>{{ movie.title }}</h1>
+            {% if movie.original_title and movie.original_title != movie.title %}
+              <p class="muted">{{ movie.original_title }}</p>
+            {% endif %}
+            <div class="movie-stats">
+              <span>★ {{ "%.1f"|format(movie.rating or 0) }}</span>
+              <span>{{ movie.release_date or "Release date unavailable" }}</span>
+              <span>{{ movie.runtime or "—" }} min</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="info-grid">
+          <div><span>Language</span><strong>{{ movie.language or "—" }}</strong></div>
+          <div><span>Genres</span><strong>{{ movie.genres|join(", ") if movie.genres else "—" }}</strong></div>
+          <div><span>Votes</span><strong>{{ movie.vote_count or 0 }}</strong></div>
+        </div>
+
+        <section class="overview">
+          <span class="eyebrow">OVERVIEW</span>
+          <p>{{ movie.overview }}</p>
+        </section>
+
+        {% if movie.backdrop_url %}
+          <img class="backdrop" src="{{ movie.backdrop_url }}" alt="{{ movie.title }} backdrop">
+        {% endif %}
+      {% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Movie Story</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-page story-page">
+  <div class="result-wrap narrow">
+    <a class="back-link" href="/">← New query</a>
+    <section class="story-card">
+      <span class="eyebrow">MOVIE STORY / SYNOPSIS</span>
+      {% for movie in result.movies %}
+        {% if movie.error %}
+          <h1>Movie not found</h1>
+          <p class="error-copy">{{ movie.error }}</p>
+        {% else %}
+          <h1>{{ movie.title }}</h1>
+          <div class="story-divider"></div>
+          <p class="story-text">{{ movie.overview }}</p>
+          <span class="source-note">Synopsis supplied by TMDB.</span>
+        {% endif %}
+      {% endfor %}
+    </section>
+  </div>
+</body>
+</html>

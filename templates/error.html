@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Unsupported Query</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="result-page error-page">
+  <div class="result-wrap narrow">
+    <section class="error-card">
+      <div class="warning-icon">!</div>
+      <span class="eyebrow">UNSUPPORTED QUERY</span>
+      <h1>Weather & Movies only</h1>
+      <p>{{ result.message }}</p>
+      <a class="primary-link" href="/">Try again</a>
+    </section>
+  </div>
+</body>
+</html>
